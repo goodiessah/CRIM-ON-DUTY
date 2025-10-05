@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criminology Internship Duty Monitoring System</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #283593;
+            --accent: #3949ab;
+            --light: #e8eaf6;
+            --dark: #0d1450;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        .logo span {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid white;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h3 i {
+            margin-right: 10px;
+        }
+        
+        .stat {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .on-duty {
+            color: var(--success);
+        }
+        
+        .off-duty {
+            color: var(--danger);
+        }
+        
+        .pending {
+            color: var(--warning);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            margin: 20px 0 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        thead {
+            background: var(--primary);
+            color: white;
+        }
+        
+        tbody tr:nth-child(even) {
+            background: var(--light);
+        }
+        
+        tbody tr:hover {
+            background: #e3e4f0;
+        }
+        
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status.on-duty {
+            background: #e8f5e9;
+            color: var(--success);
+        }
+        
+        .status.off-duty {
+            background: #ffebee;
+            color: var(--danger);
+        }
+        
+        .status.pending {
+            background: #fff3e0;
+            color: var(--warning);
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .close:hover {
+            color: #333;
+        }
+        
+        .alert {
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        
+        .alert-success {
+            background: #e8f5e9;
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+        
+        .alert-danger {
+            background: #ffebee;
+            color: var(--danger);
+            border-left: 4px solid var(--danger);
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .user-info {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🛡️</div>
+                    <div>
+                        <h1>Criminology Internship</h1>
+                        <span>Duty Monitoring System</span>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Dashboard</a></li>
+                        <li><a href="#">Duty Roster</a></li>
+                        <li><a href="#">Reports</a></li>
+                        <li><a href="#">Settings</a></li>
+                    </ul>
+                </nav>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Student+User&background=3949ab&color=fff" alt="User">
+                    <span>Student User</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="card">
+                <h3><i>👮</i> Total Interns</h3>
+                <div class="stat">42</div>
+                <p>Registered criminology students</p>
+            </div>
+            <div class="card">
+                <h3><i>✅</i> On Duty</h3>
+                <div class="stat on-duty">18</div>
+                <p>Currently performing duties</p>
+            </div>
+            <div class="card">
+                <h3><i>⏸️</i> Off Duty</h3>
+                <div class="stat off-duty">20</div>
+                <p>Not currently assigned</p>
+            </div>
+            <div class="card">
+                <h3><i>⏳</i> Pending</h3>
+                <div class="stat pending">4</div>
+                <p>Awaiting assignment</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-column">
+                <h2 class="section-title">Current Duty Assignments</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>ID Number</th>
+                            <th>Assignment</th>
+                            <th>Time In</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                            <td>CRIM-2023-001</td>
+                            <td>Traffic Management</td>
+                            <td>08:00 AM</td>
+                            <td><span class="status on-duty">On Duty</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="openUpdateModal(0)">Update</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Maria Santos</td>
+                            <td>CRIM-2023-015</td>
+                            <td>Investigation Unit</td>
+                            <td>09:00 AM</td>
+                            <td><span class="status on-duty">On Duty</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="openUpdateModal(1)">Update</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Roberto Garcia</td>
+                            <td>CRIM-2023-022</td>
+                            <td>Patrol Division</td>
+                            <td>07:30 AM</td>
+                            <td><span class="status on-duty">On Duty</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="openUpdateModal(2)">Update</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Andrea Reyes</td>
+                            <td>CRIM-2023-008</td>
+                            <td>Records Section</td>
+                            <td>-</td>
+                            <td><span class="status off-duty">Off Duty</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="openUpdateModal(3)">Update</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Michael Lim</td>
+                            <td>CRIM-2023-031</td>
+                            <td>Crime Laboratory</td>
+                            <td>-</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-primary" onclick="openUpdateModal(4)">Update</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2 class="section-title">Recent Activities</h2>
+                <div class="card">
+                    <ul style="list-style-type: none;">
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <strong>Juan Dela Cruz</strong> checked in for Traffic Management duty
+                            <span style="color: #777; font-size: 0.9rem;">- Today, 08:00 AM</span>
+                        </li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <strong>Maria Santos</strong> submitted investigation report
+                            <span style="color: #777; font-size: 0.9rem;">- Today, 10:30 AM</span>
+                        </li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <strong>Roberto Garcia</strong> completed patrol route
+                            <span style="color: #777; font-size: 0.9rem;">- Yesterday, 05:00 PM</span>
+                        </li>
+                        <li style="padding: 10px 0;">
+                            <strong>Andrea Reyes</strong> requested day off
+                            <span style="color: #777; font-size: 0.9rem;">- Yesterday, 03:15 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <h2 class="section-title">Quick Actions</h2>
+                <div class="card">
+                    <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="openAddModal()">
+                        Add New Assignment
+                    </button>
+                    <button class="btn btn-success" style="width: 100%; margin-bottom: 10px;">
+                        Generate Report
+                    </button>
+                    <button class="btn btn-warning" style="width: 100%; margin-bottom: 10px;">
+                        View Duty Roster
+                    </button>
+                    <button class="btn btn-danger" style="width: 100%;">
+                        Emergency Alert
+                    </button>
+                </div>
+
+                <h2 class="section-title">Upcoming Shifts</h2>
+                <div class="card">
+                    <ul style="list-style-type: none;">
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <strong>Tomorrow, 07:00 AM</strong><br>
+                            Patrol Division - 5 students
+                        </li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <strong>Tomorrow, 08:00 AM</strong><br>
+                            Traffic Management - 3 students
+                        </li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <strong>Next Week, Monday</strong><br>
+                            Investigation Unit - 4 students
+                        </li>
+                        <li style="padding: 10px 0;">
+                            <strong>Next Week, Tuesday</strong><br>
+                            Crime Laboratory - 2 students
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Assignment Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Duty Assignment</h2>
+                <span class="close" onclick="closeAddModal()">&times;</span>
+            </div>
+            <form id="addForm">
+                <div class="form-group">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" required>
+                </div>
+                <div class="form-group">
+                    <label for="assignment">Assignment</label>
+                    <select id="assignment" required>
+                        <option value="">Select Assignment</option>
+                        <option value="Traffic Management">Traffic Management</option>
+                        <option value="Patrol Division">Patrol Division</option>
+                        <option value="Investigation Unit">Investigation Unit</option>
+                        <option value="Crime Laboratory">Crime Laboratory</option>
+                        <option value="Records Section">Records Section</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="shiftTime">Shift Time</label>
+                    <select id="shiftTime" required>
+                        <option value="">Select Shift</option>
+                        <option value="07:00 AM - 03:00 PM">07:00 AM - 03:00 PM</option>
+                        <option value="03:00 PM - 11:00 PM">03:00 PM - 11:00 PM</option>
+                        <option value="11:00 PM - 07:00 AM">11:00 PM - 07:00 AM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="supervisor">Supervisor</label>
+                    <input type="text" id="supervisor" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Add Assignment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Update Status Modal -->
+    <div id="updateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Duty Status</h2>
+                <span class="close" onclick="closeUpdateModal()">&times;</span>
+            </div>
+            <div id="updateAlert" class="alert" style="display: none;"></div>
+            <form id="updateForm">
+                <div class="form-group">
+                    <label for="updateStudent">Student</label>
+                    <input type="text" id="updateStudent" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="updateAssignment">Assignment</label>
+                    <input type="text" id="updateAssignment" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="updateStatus">Status</label>
+                    <select id="updateStatus" required>
+                        <option value="On Duty">On Duty</option>
+                        <option value="Off Duty">Off Duty</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="updateTime">Time In/Out</label>
+                    <input type="time" id="updateTime">
+                </div>
+                <div class="form-group">
+                    <label for="updateNotes">Notes</label>
+                    <textarea id="updateNotes" placeholder="Add any relevant notes..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Update Status</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Criminology Internship Duty Monitoring System &copy; 2023</p>
+            <p>Designed for Criminology Students and Training Officers</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for the system
+        const students = [
+            { name: "Juan Dela Cruz", id: "CRIM-2023-001", assignment: "Traffic Management", timeIn: "08:00 AM", status: "On Duty" },
+            { name: "Maria Santos", id: "CRIM-2023-015", assignment: "Investigation Unit", timeIn: "09:00 AM", status: "On Duty" },
+            { name: "Roberto Garcia", id: "CRIM-2023-022", assignment: "Patrol Division", timeIn: "07:30 AM", status: "On Duty" },
+            { name: "Andrea Reyes", id: "CRIM-2023-008", assignment: "Records Section", timeIn: "-", status: "Off Duty" },
+            { name: "Michael Lim", id: "CRIM-2023-031", assignment: "Crime Laboratory", timeIn: "-", status: "Pending" }
+        ];
+
+        // Modal functions
+        function openAddModal() {
+            document.getElementById('addModal').style.display = 'flex';
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').style.display = 'none';
+            document.getElementById('addForm').reset();
+        }
+
+        function openUpdateModal(index) {
+            const student = students[index];
+            document.getElementById('updateStudent').value = student.name;
+            document.getElementById('updateAssignment').value = student.assignment;
+            document.getElementById('updateStatus').value = student.status;
+            document.getElementById('updateModal').style.display = 'flex';
+            
+            // Store the index for updating
+            document.getElementById('updateForm').dataset.index = index;
+        }
+
+        function closeUpdateModal() {
+            document.getElementById('updateModal').style.display = 'none';
+            document.getElementById('updateForm').reset();
+            document.getElementById('updateAlert').style.display = 'none';
+        }
+
+        // Form submission handlers
+        document.getElementById('addForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('New duty assignment added successfully!');
+            closeAddModal();
+        });
+
+        document.getElementById('updateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const index = this.dataset.index;
+            const status = document.getElementById('updateStatus').value;
+            const time = document.getElementById('updateTime').value;
+            const notes = document.getElementById('updateNotes').value;
+            
+            // Update the student status (in a real app, this would update the database)
+            students[index].status = status;
+            
+            if (time) {
+                students[index].timeIn = formatTime(time);
+            }
+            
+            // Show success message
+            const alert = document.getElementById('updateAlert');
+            alert.textContent = 'Duty status updated successfully!';
+            alert.className = 'alert alert-success';
+            alert.style.display = 'block';
+            
+            // Refresh the page after 2 seconds to show updated data
+            setTimeout(() => {
+                location.reload();
+            }, 2000);
+        });
+
+        // Helper function to format time
+        function formatTime(timeString) {
+            if (!timeString) return '-';
+            
+            const [hours, minutes] = timeString.split(':');
+            const hour = parseInt(hours);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const formattedHour = hour % 12 || 12;
+            
+            return `${formattedHour}:${minutes} ${ampm}`;
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const addModal = document.getElementById('addModal');
+            const updateModal = document.getElementById('updateModal');
+            
+            if (event.target === addModal) {
+                closeAddModal();
+            }
+            
+            if (event.target === updateModal) {
+                closeUpdateModal();
+            }
+        }
+    </script>
+</body>
+</html>
